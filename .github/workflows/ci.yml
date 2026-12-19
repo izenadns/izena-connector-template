@@ -100,7 +100,7 @@ jobs:
     steps:
       - *checkout
       - *setup-go
-      - name: test against the disposable HTTP fixture
+      - name: test against disposable connector fixtures
         run: make test-integration-fixtures
 
   release-please:
