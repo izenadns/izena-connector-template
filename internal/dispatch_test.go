@@ -35,6 +35,12 @@ func TestDispatchRoutesProviderAndZoneOperations(t *testing.T) {
 		{op: abi.ListZonesPage, input: `{"Limit":1}`, want: connector.Page[connector.ZoneMetadata]{
 			Items: []connector.ZoneMetadata{{ID: exampleZoneID, Name: exampleZone, Kind: "example"}},
 		}},
+		{op: abi.ListInventoryPage, input: `{"Limit":1}`, want: connector.InventoryPage{
+			RecordModel: connector.RecordModelRRsets, Page: connector.Page[connector.ZoneMetadata]{
+				Items: []connector.ZoneMetadata{{ID: exampleZoneID, Name: exampleZone, Kind: "example"}},
+			},
+		}},
+		{op: abi.GetZoneInventory, want: abi.ZoneInventory{Zone: zone()}},
 		{op: abi.GetZone, want: zone()},
 		{op: abi.GetZoneMetadata, want: connector.ZoneMetadata{ID: exampleZoneID, Name: exampleZone, Kind: "example"}},
 		{op: abi.CheckZoneExists},

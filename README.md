@@ -4,6 +4,11 @@ A WASI connector with a sample zone and an HTTP health probe. To adapt it,
 update the module path in `go.mod` and the command import, rename the command
 under `cmd/`, and implement your provider and tests under `internal/`.
 
+The example advertises both optional census operations. Keep
+`Manifest.Inventory` enabled only if the catalog and zone reads meet the
+shared `connector.InventoryReader` contract. Otherwise remove the flag and
+both dispatch cases to use ordinary reads.
+
 ## Development
 
 ```sh
