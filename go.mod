@@ -2,4 +2,4 @@ module github.com/izenadns/izena-connector-template
 
 go 1.27.5
 
-require github.com/izenadns/izena-connector-interface v0.2.0
+require github.com/izenadns/izena-connector-interface v0.3.0

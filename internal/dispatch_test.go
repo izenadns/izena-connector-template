@@ -21,6 +21,9 @@ func TestDispatchRoutesProviderAndZoneOperations(t *testing.T) {
 		}
 		return abi.HTTPResponse{Status: http.StatusOK, Body: []byte(`{"version":"1.0.0"}`)}, nil
 	}}
+	if manifest := p.Manifest(); manifest.ZoneCache || manifest.Description.SharedStorage || manifest.Description.Transfers {
+		t.Fatal("example provider enabled unverified capabilities")
+	}
 	settings := map[string]string{baseURLKey: "https://dns.example.test"}
 	tests := []struct {
 		op    abi.Operation
@@ -52,6 +55,7 @@ func TestDispatchRoutesProviderAndZoneOperations(t *testing.T) {
 		{op: abi.DeleteZone, err: connector.ErrUnsupported},
 		{op: abi.ReplaceRRset, input: `{"Name":"www.example.test.","Type":"A","TTL":300}`, err: connector.ErrUnsupported},
 		{op: abi.DeleteRRset, err: connector.ErrUnsupported},
+		{op: abi.InvalidateZoneCache, err: connector.ErrUnsupported},
 		{op: abi.RectifyZone, err: connector.ErrUnsupported},
 		{op: abi.NotifyZone, err: connector.ErrUnsupported},
 		{op: abi.AxfrZone, err: connector.ErrUnsupported},

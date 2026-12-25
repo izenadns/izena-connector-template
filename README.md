@@ -4,10 +4,32 @@ A WASI connector with a sample zone and an HTTP health probe. To adapt it,
 update the module path in `go.mod` and the command import, rename the command
 under `cmd/`, and implement your provider and tests under `internal/`.
 
-The example advertises both optional census operations. Keep
-`Manifest.Inventory` enabled only if the catalog and zone reads meet the
-shared `connector.InventoryReader` contract. Otherwise remove the flag and
-both dispatch cases to use ordinary reads.
+The optional directory and census reads must meet the shared
+`connector.InventoryReader` contract. Preserve the same zone metadata
+across lists and exact reads. Set `DNSSECDeferred` when signing requires
+a separate read. Otherwise omit `Manifest.Inventory` and both dispatch
+cases if the connector only supports ordinary reads.
+
+## Optional provider operations
+
+The sample opts out of shared storage, transfer reporting and cache
+maintenance. Enable `Description.SharedStorage` only for equivalent writable
+routes with stable identifiers and immediate visibility. Keep node actions
+on their selected endpoint.
+
+Set `Description.Transfers` when the provider exposes direct transfer facts.
+Return the same `connector.Transfer` on lists, inventory and exact zone reads.
+Preserve the native kind. Report the full source address set and verified
+scope, omitting facts that cannot be established. Reject ordinary edits on
+known secondaries in both capabilities and live mutation checks. Creation
+must never replace a zone. For secondaries verify the returned role and
+complete set of normalized sources.
+
+Enable `Manifest.ZoneCache` only for safe, repeatable whole-zone invalidation.
+Obtain `CacheApex` from live zone data and `ZoneName` from exact RRset reads.
+Validate the absolute apex again in `InvalidateZoneCache`, restrict the
+provider HTTP route in `scopeHTTP` and test ambiguous or unsafe scopes.
+Leave these fields empty where maintenance cannot be verified.
 
 ## Development
 

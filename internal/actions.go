@@ -15,3 +15,9 @@ func (c *Client) NotifyZone(ctx context.Context, zoneID string) error {
 func (c *Client) AxfrZone(ctx context.Context, zoneID string) error {
 	return connector.ErrUnsupported
 }
+
+// InvalidateZoneCache remains disabled until whole-zone invalidation is
+// safe to repeat and the operation is scoped in scopeHTTP.
+func (c *Client) InvalidateZoneCache(ctx context.Context, apex string) error {
+	return connector.ErrUnsupported
+}
