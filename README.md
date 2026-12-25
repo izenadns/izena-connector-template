@@ -10,6 +10,10 @@ across lists and exact reads. Set `DNSSECDeferred` when signing requires
 a separate read. Otherwise omit `Manifest.Inventory` and both dispatch
 cases if the connector only supports ordinary reads.
 
+For quota-bound providers, declare requests per second and burst capacity
+in `Manifest.HTTP.DefaultRateLimit`. Leave it unset for the host default.
+Izena coordinates the budget across replicas.
+
 ## Optional provider operations
 
 The sample opts out of shared storage, transfer reporting and cache
